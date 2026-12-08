@@ -1,24 +1,10 @@
-# Fonts Directory
+# Font assets
 
-This directory contains custom fonts for the Blockchain Explorer application.
+This directory contains Font Awesome Free 5.13.0 brand, regular, and solid
+font assets in EOT, SVG, TTF, WOFF, and WOFF2 formats. The included SVG
+metadata identifies the icons as CC BY 4.0, the fonts as SIL OFL 1.1, and
+Font Awesome code as MIT. Keep the applicable upstream notices with these
+assets and verify the license terms before redistribution.
 
-## Required Font Files
-
-The application expects the following font files:
-
-1. **BlockchainFont-Regular.woff2** and **BlockchainFont-Regular.woff**
-   - Regular weight font for the main UI
-
-2. **BlockchainFont-Bold.woff2** and **BlockchainFont-Bold.woff**
-   - Bold weight font for headings
-
-3. **TechMono-Regular.woff2** and **TechMono-Regular.woff**
-   - Monospace font for code and hash displays
-
-## Note
-
-If you don't have custom fonts, the application will fall back to system fonts:
-- BlockchainFont → system sans-serif fonts
-- TechMono → system monospace fonts (Courier New, etc.)
-
-The fonts are referenced in `public/index.html` and will be loaded automatically when available.
+These are static assets; no JavaScript belongs in a font file. The root
+repository MIT license does not replace the fonts' upstream license terms.

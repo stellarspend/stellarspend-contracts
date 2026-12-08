@@ -33,7 +33,7 @@ pub enum Error {
     RuleNotFound = 4,
     /// A payment above the ZK-required threshold was submitted without a proof.
     ZkProofRequired = 5,
-    /// The submitted ZK proof failed cryptographic verification.
+    /// The submitted proof was rejected by the fail-closed verifier.
     ZkProofInvalid = 6,
     /// The payment would push the user's weekly category spend over the cap.
     CategoryLimitExceeded = 7,

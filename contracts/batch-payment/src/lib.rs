@@ -22,11 +22,8 @@
 //!
 //! ## Scope
 //!
-//! These are the only entry points the crate currently exposes. The
-//! multi-recipient transfer API described in this crate's `README.md`
-//! (`batch_transfer`, `Payment`, `BatchPaymentContract`) is not implemented
-//! here; this module documents what the code does, not what the README
-//! plans.
+//! These are the only entry points the crate currently exposes. It does not
+//! implement multi-recipient transfers or token interactions.
 
 use soroban_sdk::{contract, contracterror, contractimpl, Address, Env};
 

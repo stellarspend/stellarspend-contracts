@@ -1,4 +1,10 @@
-# Stellar Client Circuit Breaker Recovery Runbook
+# Proposed Off-Chain Stellar Client Resilience Runbook
+
+> **Scope warning:** This repository contains Soroban contract crates, not the
+> Horizon/RPC client service described below. No implementation of these
+> circuit-breaker states, environment variables, or Prometheus metrics was
+> found in the workspace. Treat this document as a proposal for a future
+> off-chain client, not as an operational runbook for the current contracts.
 
 ## Overview
 

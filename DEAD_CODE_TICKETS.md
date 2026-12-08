@@ -1,12 +1,31 @@
-# Dead Code Tickets
+# Unintegrated Source and Scaffolds
 
-No workspace crate is intentionally left outside the declared workspace. The following modules are scaffolded for domain expansion and should receive contract-specific storage and integration tests before production deployment:
+This list records source and contract modules that require validation before
+being represented as complete product features. Workspace membership alone
+does not imply production readiness.
 
-- `spending-policy`, `spending-rules`: policy composition implementation.
-- `budget`, `budget-allocation`: period and allocation persistence.
-- `multi-currency-wallet`, `currency-conversion`: issuer-aware asset handling.
-- `transactions`, `recurring-payment`, `batch-transfer`: settlement integration.
-- `token`, `treasury`, `governance`, `delegation`, `timelock`, `multisig`: protocol governance flows.
-- `compliance`, `merchant-tagging`, `notification`, `activity-feed`: application-facing records.
+## Outside the root Cargo workspace
 
-`zk-verifier` is intentionally frozen and must not be modified.
+- `contracts/rate-limiter/src/lib.rs`
+- `contracts/savings-challenge/src/lib.rs`
+- `contracts/wallet-status/src/`
+- `contracts/tests/chunk_version_test.rs`
+
+These paths lack a crate manifest or Cargo test target. See
+[`docs/workspace-inventory.md`](docs/workspace-inventory.md) before deciding
+whether to restore, integrate, or remove them.
+
+## RAG chunk registration
+
+`contracts/rag/src/chunks.rs` is not wired into the active RAG crate and is
+surrounded by Markdown fences. It requires an explicit design and tests before
+integration; it is not currently a supported contract entry point.
+
+## Workspace crates
+
+The workspace includes many independent contract modules. Their inclusion
+does not prove an end-to-end payment flow exists. Review each crate's public
+entry points, authorization, storage behavior, tests, and deployment
+configuration before describing it as production-ready. In particular,
+`zk-verifier` is intentionally fail-closed; proof-gated evaluations reject
+submitted proofs until sound verification is implemented.

@@ -77,9 +77,10 @@ impl Contract {
     /// cross-contract calls:
     ///
     /// 1. Loads the `Rule` for `(user, category)` from this contract's storage.
-    /// 2. If `amount > rule.zk_required_above`, verifies the `zk_proof` via the
-    ///    zk-verifier contract. A missing proof returns `ZkProofRequired`; an
-    ///    invalid proof returns `ZkProofInvalid`.
+    /// 2. If `amount > rule.zk_required_above`, forwards `zk_proof` to the
+    ///    fail-closed zk-verifier. The current verifier rejects every proof;
+    ///    missing proofs return `ZkProofRequired`, and submitted proofs return
+    ///    `ZkProofInvalid` until sound verification is integrated.
     /// 3. Fetches the user's current weekly spend in this category from the
     ///    spending-categories contract. If `current_spent + amount` exceeds
     ///    `rule.weekly_limit`, returns `CategoryLimitExceeded`.

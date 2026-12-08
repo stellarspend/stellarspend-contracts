@@ -1,4 +1,11 @@
-# Hash Validation Security Documentation
+# Historical Hash-Validation Design Note (Not an On-Chain Implementation)
+
+> **Scope warning:** This document refers to a "ProofStell" service layer,
+> `CanonicalHash`, `HashRegistry`, `DashMap`, and Horizon APIs that are not
+> implemented in the current Soroban workspace. It is retained as historical
+> design material only. None of the guarantees described below should be
+> attributed to StellarSpend contracts or used as evidence of their security.
+> See the current [security review](security/SECURITY_AUDIT.md).
 
 ## Overview
 

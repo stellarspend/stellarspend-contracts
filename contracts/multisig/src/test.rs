@@ -1,7 +1,7 @@
-#`[cfg(test)]
+#[cfg(test)]
 mod tests {
     use soroban_sdk::testutils::Address as _;
-    use soroban_sdk:{vec, Address, Env};
+    use soroban_sdk::{vec, Address, Env};
 
     use crate::{Contract, ContractClient, Error};
 
@@ -54,7 +54,7 @@ mod tests {
         let s1 = Address::generate(&env);
         let s2 = Address::generate(&env);
         let s3 = Address::generate(&env);
-        let signers = vec[&env, s1.clone(), s2.clone(), s3.clone()];
+        let signers = vec![&env, s1.clone(), s2.clone(), s3.clone()];
 
         // set_signers returns () on success and panics on error.
         client.set_signers(&admin, &signers, &2u32);
@@ -70,10 +70,10 @@ mod tests {
         let (client, admin) = setup_contract(&env);
 
         let s1 = Address::generate(&env);
-        let signers = vec[&env, s1.clone()];
+        let signers = vec![&env, s1.clone()];
 
         let result = client.try_set_signers(&admin, &signers, &2u32);
-        assert_eq!(result, Err(k(Error::InvalidThreshold)));
+        assert_eq!(result, Err(Ok(Error::InvalidThreshold)));
     }
 
     #[test]
@@ -82,9 +82,9 @@ mod tests {
         let (client, admin) = setup_contract(&env);
 
         let s1 = Address::generate(&env);
-        let signers = vec[&env, s1.clone(), s1.clone()];
+        let signers = vec![&env, s1.clone(), s1.clone()];
 
-        let result = client.try_set_signers(&admin, &signers, &@u32);
+        let result = client.try_set_signers(&admin, &signers, &1u32);
         assert_eq!(result, Err(Ok(Error::DuplicateSigner)));
     }
 
@@ -93,7 +93,7 @@ mod tests {
         let env = make_env();
         let (client, admin) = setup_contract(&env);
 
-        let signers = vec[&env];
+        let signers = vec![&env];
         let result = client.try_set_signers(&admin, &signers, &1u32);
         assert_eq!(result, Err(Ok(Error::InvalidThreshold)));
     }
@@ -118,7 +118,7 @@ mod tests {
         let (client, admin) = setup_contract(&env);
 
         let result = client.try_set_high_value_threshold(&admin, &-1_i128);
-        assert_eq!(result, Err(k(Error::InvalidAmount)));
+        assert_eq!(result, Err(Ok(Error::InvalidAmount)));
     }
 
     // --------------------------------------------------------------------------
@@ -131,8 +131,8 @@ mod tests {
         let (client, admin) = setup_contract(&env);
 
         let s1 = Address::generate(&env);
-        let signers = vec[&env, s1.clone()];
-        client.set_signers(&admin, &signers, &@u32);
+        let signers = vec![&env, s1.clone()];
+        client.set_signers(&admin, &signers, &1u32);
 
         assert!(client.is_signer(&s1));
     }
@@ -143,7 +143,7 @@ mod tests {
         let (client, admin) = setup_contract(&env);
 
         let s1 = Address::generate(&env);
-        let signers = vec[&env, s1.clone()];
+        let signers = vec![&env, s1.clone()];
         client.set_signers(&admin, &signers, &1u32);
 
         let stranger = Address::generate(&env);

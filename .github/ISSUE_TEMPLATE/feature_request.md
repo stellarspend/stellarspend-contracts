@@ -10,8 +10,12 @@ assignees: ''
 
 ## Problem
 
+## Use case
+
 ## Proposed solution
 
 ## Contract or crate affected
+
+## Acceptance criteria
 
 ## Additional context

@@ -16,7 +16,8 @@ use crate::types::Error;
 ///
 /// 1. **zk-verifier** — If `rule.zk_required_above != i128::MAX` and `amount > rule.zk_required_above`,
 ///    the `zk_proof` must be `Some(proof)` and it is verified via `zk_verifier.verify_spending_proof(user, proof)`.
-///    A missing or invalid proof returns `Error::ZkProofRequired` or `Error::ZkProofInvalid`.
+///    The current verifier fails closed, so every submitted proof returns
+///    `Error::ZkProofInvalid`. A missing proof returns `Error::ZkProofRequired`.
 ///
 /// 2. **spending-categories** — The user's current weekly spend in this category is fetched via
 ///    `spending_categories.get_category_total(user, category, "weekly")`. If `current_spent + amount > rule.weekly_limit`,
@@ -43,7 +44,7 @@ pub fn evaluate(
     // ── 1. Load the rule for this (user, category) ─────────────────────────
     let rule = storage::read_rule(env, user, category).ok_or(Error::RuleNotFound)?;
 
-    // ── 2. ZK proof check ──────────────────────────────────────────────────
+    // ── 2. Fail-closed ZK proof check ──────────────────────────────────────
     if amount > rule.zk_required_above {
         // ZK proof is required for payments above the threshold.
         let proof = zk_proof.ok_or(Error::ZkProofRequired)?;

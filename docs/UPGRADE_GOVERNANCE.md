@@ -1,6 +1,9 @@
-# ProofStell Contract Upgrade Governance
+# Proposed StellarSpend Contract Upgrade Governance
 
-This document defines the decision process for upgrading the ProofStell Soroban contract, classifying change types, and authorizing governance actions.
+This is a proposed governance process, not an implemented contract capability.
+The current workspace review did not identify general `upgrade`, `migrate`, or
+`set_feature_flag` entry points. Do not treat the roles or procedures below as
+on-chain controls until a specific deployed contract implements and tests them.
 
 ---
 
@@ -92,4 +95,4 @@ To transfer governance to a new address, the current admin must call `initialize
 
 ## Audit Requirements
 
-Before any mainnet upgrade that introduces new entry points or modifies existing logic, a security review is strongly recommended. See the [security review checklist](.github/SECURITY.md) if available.
+Before any mainnet upgrade that introduces new entry points or modifies existing logic, an independent security review is strongly recommended. See the repository's [security policy](../SECURITY.md).

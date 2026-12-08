@@ -1,28 +1,24 @@
-# Workspace inventory (starting audit — issue #911)
+# Workspace Inventory
 
-Partial start on the full audit this issue asks for. Verified against the
-current tree (not the issue body's counts, which are stale — `fee` and
-`notification` are already workspace members as of this check):
+The root `Cargo.toml` declares 39 workspace members. The checked-in source
+tree also contains modules and manifests that are not part of that workspace.
+They are not built or tested by root `cargo --workspace` commands.
 
-- Workspace currently declares 38 `contracts/*` members in root `Cargo.toml`.
-- `contracts/wallet-status` has a real `Cargo.toml`/`src/` layout but is
-  **not** a workspace member — genuinely orphaned, confirmed by diffing
-  `contracts/*` directories against the `[workspace] members` list.
+| Path | Current state | Follow-up |
+|---|---|---|
+| `contracts/rate-limiter/src/lib.rs` | Rust source only; no crate manifest. | Decide whether to remove as obsolete or define a crate and tests. |
+| `contracts/savings-challenge/src/lib.rs` | Rust source only; no crate manifest. | Decide whether to remove as obsolete or define a crate and tests. |
+| `contracts/wallet-status/src/` | Rust source and tests only; no crate manifest. | Decide whether to restore as a workspace crate or remove as obsolete. |
+| `contracts/tests/chunk_version_test.rs` | Integration-test source without a Cargo target. | Move into an owning crate's test target or create a deliberate integration-test crate. |
+| `contracts/rag/src/Cargo.toml` | Nested manifest outside the root workspace; duplicates the `rag` package name. | Remove or document only after confirming intended build ownership. |
+| `contracts/rag/src/chunks.rs` | Not declared by the active RAG crate; file is wrapped in Markdown fences. | Decide whether to complete and integrate the chunk module, or remove it. |
 
-## Status key
-- `in-workspace`: listed in root `Cargo.toml` members
-- `orphaned-crate`: has Cargo.toml + src/, not listed
-- `loose-file`: no crate structure
+These findings do not establish that the source-only modules are correct,
+deployable, or safe. Avoid adding them to the workspace without resolving
+package identity, interfaces, storage, and tests.
 
-## Findings so far
-| Path | Status |
-|---|---|
-| contracts/wallet-status | orphaned-crate |
-| contracts/fee | in-workspace |
-| contracts/notification | in-workspace |
+## Verification
 
-Remaining work not done here: auditing the rest of the ~44 `contracts/*`
-directories one by one, adding orphaned crates to `[workspace] members`,
-resolving any collisions that surfaces, and updating CI to run
-`--workspace`. This file is a starting point, not the full inventory the
-issue asks for.
+Workspace membership and tracked manifests were compared against the root
+manifest. Cargo metadata and compilation were unavailable because the current
+environment does not contain Cargo or rustc.

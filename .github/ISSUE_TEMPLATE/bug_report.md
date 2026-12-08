@@ -25,3 +25,8 @@ assignees: ''
 - Contract or crate:
 
 ## Logs or transaction hash
+
+## Security-sensitive details
+
+Do not include secrets, private keys, or unpatched exploit details in this
+public issue. Follow [SECURITY.md](../../SECURITY.md) for private reporting.

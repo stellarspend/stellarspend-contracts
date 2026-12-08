@@ -25,6 +25,19 @@
 - [ ] `cargo build --target wasm32-unknown-unknown --release` succeeds
 - [ ] New tests added for new functionality (if applicable)
 
+### Validation results
+
+List the exact commands run and their results. If a command could not be run,
+explain why rather than marking it as passing.
+
+### Contract and security impact
+
+- [ ] Authorization and cross-contract call behavior reviewed
+- [ ] Storage keys, TTL behavior, and migration impact described
+- [ ] Public interface, event, and error changes described
+- [ ] No credentials, private keys, or generated secrets added
+- [ ] Proof-verifier behavior remains fail-closed unless sound verification is independently reviewed
+
 ## Checklist
 
 - [ ] My code follows the project's coding conventions
