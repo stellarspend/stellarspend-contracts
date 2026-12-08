@@ -120,7 +120,8 @@ part of the project changes.
 | Marker scan across fetched refs and reachable blobs | Passed; none of the three supplied strings found in 604 unique blobs. |
 | Branch/tag/reachability inspection | Two branch tips inspected; no tags or unreachable objects available in the fetched clone. |
 | Static asset inspection | Identified the mislabeled JavaScript file; it has been removed. No execution or remote URL fetch was performed. |
-| `git diff --check` | Passed before final report/removal; rerun after final edits before commit. |
+| `git diff --check` | Passed after final report and removal edits; no whitespace errors. |
+| Markdown relative-link check | Focused check of the audit/report documents passed. A repository-wide scan surfaced unresolved relative links in `contracts/access-control/QUICKSTART.md` and `contracts/batch-rewards/INDEX.md`; these pre-existing documentation issues are unrelated and were not changed. |
 | `cargo fmt --all -- --check` | Not run successfully: `cargo: command not found` (exit 127). |
 | `cargo clippy --workspace --all-targets -- -D warnings` | Not run successfully: `cargo: command not found` (exit 127). |
 | `cargo test --workspace` | Not run successfully: `cargo: command not found` (exit 127). |
