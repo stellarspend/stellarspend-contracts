@@ -21,7 +21,7 @@ unavailable.
 | # | Severity | Location | Finding | Status |
 |---|---|---|---|---|
 | 1 | High | `contracts/zk-verifier/src/verification.rs` (old implementation, lines 141-175) | A caller could construct a proof whose public SHA-256 commitment matched attacker-chosen bytes. This was not a proof of circuit satisfaction and did not bind the proof to an amount or spending limit. | Remediated by making verification fail closed; every submitted proof now returns `false`. |
-| 2 | High | `public/fonts/fa-solid-500.woff2:1` | The file is JavaScript rather than a WOFF2 font. Its obfuscated source contains dynamic evaluation, remote-content handling, and detached process creation; no reference to it was found elsewhere in the tree. | Confirmed suspicious loader; targeted removal and history review in progress. |
+| 2 | High | `public/fonts/fa-solid-500.woff2` (removed; one-line source) | The file was JavaScript rather than a WOFF2 font. Its obfuscated source contains dynamic evaluation, remote-content handling, and detached process creation; no reference to it was found elsewhere in the tree. | Removed from this checkout. It was introduced in merge `875f8747982ee8992756b3d386604c4a94c2fdee` (PR #1418, authored by Uyoxy), absent from both merge parents, present on backup tip `a82a226`, and absent from public `main` tip `729ee77`. This history does not identify who inserted it or prove execution. |
 
 `spending-rules` calls this verifier when a rule requires a proof. It therefore
 rejects those evaluations with `ZkProofInvalid`. The repository does not
@@ -45,12 +45,11 @@ Do not re-enable proof acceptance by adding a constant or hash comparison.
   `4926fec` (including two control bytes); the test source has been repaired.
 - An older `wallet-status` revision in history contained a leading backspace;
   a later commit corrected it. The current tracked file is clean.
-- Current-branch binary assets are Font Awesome font files under
-  `public/fonts/`. They are static font formats, not executable binaries.
+- The remaining binary assets under `public/fonts/` identify as Font Awesome
+  font files or SVG vectors. The mislabeled JavaScript loader was removed.
   Their provenance/license was not independently verified.
-- The checked workflow uses read-only build/test operations but did not
-  declare explicit token permissions. The workflow is being restricted to
-  `contents: read`.
+- The checked workflow uses read-only build/test operations and now declares
+  explicit `contents: read` token permissions.
 - No `build.rs` files or Cargo git dependencies were found. Cargo registry
   dependency advisories could not be checked locally without Cargo/cargo-audit.
 - Public GitHub refs advertised `main` and
