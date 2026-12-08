@@ -1,7 +1,7 @@
-#no_std+
+#![no_std]
 
 //! Savings contract: internal accounting for per-user, per-asset savings
-//! balances. Every `put fn` below already carries a `///` doc comment; this
+//! balances. Every `pub fn` below already carries a `///` doc comment; this
 //! module doc summarises the contract for `cargo doc`.
 
 use soroban_sdk::{contract, contracterror, contractimpl, Address, Env, Symbol};
@@ -52,7 +52,7 @@ impl Contract {
 
         let balance = storage::read_balance(&env, &user, &asset) + amount;
         storage::write_balance(&env, &user, &asset, balance);
-        Ok(()
+        Ok(())
     }
 
     /// Withdraws `amount` of `asset` from `user`'s savings balance.
@@ -65,7 +65,7 @@ impl Contract {
             return Err(Error::InsufficientBalance);
         }
         storage::write_balance(&env, &user, &asset, current - amount);
-        Ok(()
+        Ok(())
     }
 
     /// Returns `user`'s current savings balance for `asset`. If the

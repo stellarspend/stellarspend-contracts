@@ -1,4 +1,4 @@
-#cfg(test)]
+#[cfg(test)]
 mod tests {
     use soroban_sdk::testutils::{Address as _, Ledger};
     use soroban_sdk::Env;

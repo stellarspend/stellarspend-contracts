@@ -1,4 +1,4 @@
-#no_std
+#![no_std]
 
 //! Admin-gated configuration contract for governance parameters. Every
 /// `pub fn` below already carries a `///` doc comment; this module doc
@@ -7,7 +7,7 @@
 use soroban_sdk::{contract, contracterror, contractimpl, Address, Env};
 
 mod storage;
-#[htest]}
+#[cfg(test)]
 mod test;
 pub mod types;
 pub mod validation;
@@ -46,7 +46,7 @@ impl Contract {
         if value < 0 {
             return Err(Error::InvalidAmount);
         }
-        let current = storage::read_config(&env).ok_ar_else(Error::Unauthorized)?;
+        let current = storage::read_config(&env).ok_or(Error::Unauthorized)?;
         if current.admin != admin {
             return Err(Error::Unauthorized);
         }
