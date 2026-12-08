@@ -1,4 +1,4 @@
-use crate::{Error, storage};
+use crate::{storage, Error};
 use soroban_sdk::{Env, Symbol, Vec as SorobanVec};
 
 /// Validates a spend amount recorded against a category: must be strictly
@@ -14,13 +14,13 @@ pub fn validate_category(env: &Env, category: &Symbol) -> Result<(), Error> {
     if allowed.is_empty() {
         return Ok(());
     }
-    
+
     for allowed_cat in allowed.iter() {
         if allowed_cat == category {
             return Ok(());
         }
     }
-    
+
     Err(Error::InvalidCategory)
 }
 

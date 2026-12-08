@@ -35,10 +35,7 @@ pub fn mint_certificate(
     };
     storage::write_certificate(env, &certificate);
     storage::write_certificate_for(env, student, course_id, certificate_id);
-    storage::set_next_certificate_id(
-        env,
-        certificate_id.checked_add(1).ok_or(Error::IdOverflow)?,
-    );
+    storage::set_next_certificate_id(env, certificate_id.checked_add(1).ok_or(Error::IdOverflow)?);
     env.events().publish(
         (soroban_sdk::symbol_short!("cert_mint"), certificate_id),
         (student.clone(), course_id),

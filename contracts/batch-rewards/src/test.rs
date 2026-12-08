@@ -1,4 +1,3 @@
-
 #[cfg(test)]
 mod tests {
     use soroban_sdk::{
@@ -77,23 +76,12 @@ mod tests {
         let (client, admin) = setup_rewards(&env);
 
         let owner = Address::generate(&env);
-        let (_, delegation_id) =
-            setup_delegation(&env, &owner, &admin, 1_000);
+        let (_, delegation_id) = setup_delegation(&env, &owner, &admin, 1_000);
 
-        let recipients = vec![
-            &env,
-            Address::generate(&env),
-            Address::generate(&env),
-        ];
+        let recipients = vec![&env, Address::generate(&env), Address::generate(&env)];
         let amounts = vec![&env, 400_i128, 300_i128];
 
-        client.distribute_rewards(
-            &admin,
-            &owner,
-            &delegation_id,
-            &recipients,
-            &amounts,
-        );
+        client.distribute_rewards(&admin, &owner, &delegation_id, &recipients, &amounts);
     }
 
     #[test]
@@ -102,19 +90,12 @@ mod tests {
         let (client, admin) = setup_rewards(&env);
 
         let owner = Address::generate(&env);
-        let (_, delegation_id) =
-            setup_delegation(&env, &owner, &admin, 500);
+        let (_, delegation_id) = setup_delegation(&env, &owner, &admin, 500);
 
         let recipients = vec![&env, Address::generate(&env)];
         let amounts = vec![&env, 500_i128];
 
-        client.distribute_rewards(
-            &admin,
-            &owner,
-            &delegation_id,
-            &recipients,
-            &amounts,
-        );
+        client.distribute_rewards(&admin, &owner, &delegation_id, &recipients, &amounts);
     }
 
     // -----------------------------------------------------------------------
@@ -127,19 +108,13 @@ mod tests {
         let (client, admin) = setup_rewards(&env);
 
         let owner = Address::generate(&env);
-        let (_, delegation_id) =
-            setup_delegation(&env, &owner, &admin, 100);
+        let (_, delegation_id) = setup_delegation(&env, &owner, &admin, 100);
 
         let recipients = vec![&env, Address::generate(&env)];
         let amounts = vec![&env, 200_i128];
 
-        let result = client.try_distribute_rewards(
-            &admin,
-            &owner,
-            &delegation_id,
-            &recipients,
-            &amounts,
-        );
+        let result =
+            client.try_distribute_rewards(&admin, &owner, &delegation_id, &recipients, &amounts);
 
         assert_eq!(result, Err(Ok(Error::DelegationCheckFailed)));
     }
@@ -155,13 +130,8 @@ mod tests {
         let recipients = vec![&env, Address::generate(&env)];
         let amounts = vec![&env, 1_i128];
 
-        let result = client.try_distribute_rewards(
-            &admin,
-            &owner,
-            &delegation_id,
-            &recipients,
-            &amounts,
-        );
+        let result =
+            client.try_distribute_rewards(&admin, &owner, &delegation_id, &recipients, &amounts);
 
         assert_eq!(result, Err(Ok(Error::DelegationCheckFailed)));
     }
@@ -172,21 +142,15 @@ mod tests {
         let (client, admin) = setup_rewards(&env);
 
         let owner = Address::generate(&env);
-        let (delegation_client, delegation_id) =
-            setup_delegation(&env, &owner, &admin, 500);
+        let (delegation_client, delegation_id) = setup_delegation(&env, &owner, &admin, 500);
 
         delegation_client.revoke_delegation(&owner, &admin);
 
         let recipients = vec![&env, Address::generate(&env)];
         let amounts = vec![&env, 100_i128];
 
-        let result = client.try_distribute_rewards(
-            &admin,
-            &owner,
-            &delegation_id,
-            &recipients,
-            &amounts,
-        );
+        let result =
+            client.try_distribute_rewards(&admin, &owner, &delegation_id, &recipients, &amounts);
 
         assert_eq!(result, Err(Ok(Error::DelegationCheckFailed)));
     }
@@ -201,19 +165,13 @@ mod tests {
         let (client, admin) = setup_rewards(&env);
 
         let owner = Address::generate(&env);
-        let (_, delegation_id) =
-            setup_delegation(&env, &owner, &admin, 1_000);
+        let (_, delegation_id) = setup_delegation(&env, &owner, &admin, 1_000);
 
         let recipients = vec![&env, Address::generate(&env)];
         let amounts = vec![&env, 100_i128, 200_i128];
 
-        let result = client.try_distribute_rewards(
-            &admin,
-            &owner,
-            &delegation_id,
-            &recipients,
-            &amounts,
-        );
+        let result =
+            client.try_distribute_rewards(&admin, &owner, &delegation_id, &recipients, &amounts);
 
         assert_eq!(result, Err(Ok(Error::InvalidAmount)));
     }
@@ -224,19 +182,13 @@ mod tests {
         let (client, admin) = setup_rewards(&env);
 
         let owner = Address::generate(&env);
-        let (_, delegation_id) =
-            setup_delegation(&env, &owner, &admin, 1_000);
+        let (_, delegation_id) = setup_delegation(&env, &owner, &admin, 1_000);
 
         let recipients = vec![&env, Address::generate(&env)];
         let amounts = vec![&env, 0_i128];
 
-        let result = client.try_distribute_rewards(
-            &admin,
-            &owner,
-            &delegation_id,
-            &recipients,
-            &amounts,
-        );
+        let result =
+            client.try_distribute_rewards(&admin, &owner, &delegation_id, &recipients, &amounts);
 
         assert_eq!(result, Err(Ok(Error::InvalidAmount)));
     }
@@ -247,19 +199,13 @@ mod tests {
         let (client, admin) = setup_rewards(&env);
 
         let owner = Address::generate(&env);
-        let (_, delegation_id) =
-            setup_delegation(&env, &owner, &admin, 1_000);
+        let (_, delegation_id) = setup_delegation(&env, &owner, &admin, 1_000);
 
         let recipients = vec![&env, Address::generate(&env)];
         let amounts = vec![&env, -50_i128];
 
-        let result = client.try_distribute_rewards(
-            &admin,
-            &owner,
-            &delegation_id,
-            &recipients,
-            &amounts,
-        );
+        let result =
+            client.try_distribute_rewards(&admin, &owner, &delegation_id, &recipients, &amounts);
 
         assert_eq!(result, Err(Ok(Error::InvalidAmount)));
     }
@@ -270,20 +216,14 @@ mod tests {
         let (client, admin) = setup_rewards(&env);
 
         let owner = Address::generate(&env);
-        let (_, delegation_id) =
-            setup_delegation(&env, &owner, &admin, 1_000);
+        let (_, delegation_id) = setup_delegation(&env, &owner, &admin, 1_000);
 
         let impostor = Address::generate(&env);
         let recipients = vec![&env, Address::generate(&env)];
         let amounts = vec![&env, 100_i128];
 
-        let result = client.try_distribute_rewards(
-            &impostor,
-            &owner,
-            &delegation_id,
-            &recipients,
-            &amounts,
-        );
+        let result =
+            client.try_distribute_rewards(&impostor, &owner, &delegation_id, &recipients, &amounts);
 
         assert_eq!(result, Err(Ok(Error::Unauthorized)));
     }

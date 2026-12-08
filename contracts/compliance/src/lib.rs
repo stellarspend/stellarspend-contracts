@@ -1,3 +1,5 @@
+#![no_std]
+
 /// # Compliance contract
 ///
 /// Minimal Soroban contract that stores an administrator and a single
@@ -10,9 +12,6 @@
 /// the source of truth for that configuration. Every public type, error variant
 /// and function in this crate is documented so `cargo doc -p compliance` builds
 /// without warnings.
-
-#[no_std]
-
 use soroban_sdk::{contract, contracterror, contractimpl, Address, Env};
 
 mod storage;
@@ -90,6 +89,6 @@ impl Contract {
     ///
     /// Returns `0` when the contract has not been initialized.
     pub fn get_value(env: Env) -> i128 {
-        storage::read_config(&env).map(| c| c.value).unwrap_or(0)
+        storage::read_config(&env).map(|c| c.value).unwrap_or(0)
     }
 }

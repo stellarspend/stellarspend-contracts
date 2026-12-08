@@ -1,5 +1,5 @@
 use super::*;
-use soroban_sdk::{Env, Address};
+use soroban_sdk::{Address, Env};
 
 #[cfg(test)]
 mod tests {
@@ -33,7 +33,6 @@ mod tests {
     }
 }
 
-
 #[test]
 fn test_cross_contract_execution_success() {
     let env = Env::default();
@@ -53,7 +52,6 @@ fn test_cross_contract_execution_success() {
     // Assert the expected successful outcome
     assert_eq!(result, true);
 }
-
 
 #[test]
 fn test_allocate_budget_success() {

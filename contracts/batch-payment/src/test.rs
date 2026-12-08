@@ -1,4 +1,3 @@
-
 #[cfg(test)]
 mod tests {
     use soroban_sdk::{

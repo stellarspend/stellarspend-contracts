@@ -1,6 +1,6 @@
 #![no_std]
 
-use soroban_sdk::{contractimpl, Env, Symbol, BytesN, Address};
+use soroban_sdk::{contractimpl, Address, BytesN, Env, Symbol};
 
 pub struct Contract;
 

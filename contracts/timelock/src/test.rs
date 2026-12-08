@@ -94,4 +94,3 @@ mod tests {
         assert_eq!(storage::read_config(&env), None);
     }
 }
-

@@ -1,4 +1,3 @@
-rust
 use soroban_sdk::contracttype;
 
 /// Stored configuration for this StellarSpend contract.

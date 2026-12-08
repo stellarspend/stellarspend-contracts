@@ -165,16 +165,16 @@ impl Contract {
     ) -> Result<(), Error> {
         validation::validate_category(&env, &new_category)?;
         let assignment = storage::read_assignment(&env, tx_id).ok_or(Error::CategoryNotSet)?;
-        
+
         // Only the original owner can update
         shared::auth::require_owner(&env, &caller, &assignment.owner)
             .map_err(|_| Error::Unauthorized)?;
-        
+
         // Cannot update if spend has been recorded
         if storage::has_category_spend(&env, &assignment.owner, &assignment.category) {
             return Err(Error::CategoryHasSpend);
         }
-        
+
         storage::write_assignment(
             &env,
             tx_id,
@@ -183,7 +183,7 @@ impl Contract {
                 category: new_category.clone(),
             },
         );
-        
+
         env.events().publish(
             (symbol_short!("categ"), symbol_short!("update"), caller),
             (tx_id, new_category),
@@ -197,18 +197,18 @@ impl Contract {
     /// recorded.
     pub fn delete_category(env: Env, caller: Address, tx_id: u64) -> Result<(), Error> {
         let assignment = storage::read_assignment(&env, tx_id).ok_or(Error::CategoryNotSet)?;
-        
+
         // Only the original owner can delete
         shared::auth::require_owner(&env, &caller, &assignment.owner)
             .map_err(|_| Error::Unauthorized)?;
-        
+
         // Cannot delete if spend has been recorded
         if storage::has_category_spend(&env, &assignment.owner, &assignment.category) {
             return Err(Error::CategoryHasSpend);
         }
-        
+
         storage::remove_assignment(&env, tx_id);
-        
+
         env.events().publish(
             (symbol_short!("categ"), symbol_short!("delete"), caller),
             tx_id,
@@ -239,16 +239,16 @@ impl Contract {
             return Err(Error::NotAdmin);
         }
         admin.require_auth();
-        
+
         if periods_to_keep == 0 {
             return Err(Error::InvalidAmount);
         }
-        
+
         // Prune data for each period granularity
         for period in types::Period::all() {
             let current_idx = period.index(&env);
             let cutoff_idx = current_idx.saturating_sub(periods_to_keep);
-            
+
             // In a production implementation, you would iterate over all
             // stored keys and remove those with period_index < cutoff_idx.
             // This is a placeholder for the actual pruning logic.
@@ -257,7 +257,7 @@ impl Contract {
             // 2. Filtering by period and period_index
             // 3. Removing old entries
         }
-        
+
         env.events().publish(
             (symbol_short!("categ"), symbol_short!("prune"), admin),
             periods_to_keep,
@@ -278,9 +278,9 @@ impl Contract {
             return Err(Error::NotAdmin);
         }
         admin.require_auth();
-        
+
         storage::write_allowed_categories(&env, &categories);
-        
+
         env.events().publish(
             (symbol_short!("categ"), symbol_short!("allowed"), admin),
             categories.len(),

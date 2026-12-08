@@ -7,8 +7,8 @@ use soroban_sdk::{Address, Env, Symbol};
 pub fn claim_reward(env: &Env, student: &Address, course_id: u64) -> Result<i128, Error> {
     student.require_auth();
     let course = storage::read_course(env, course_id).ok_or(Error::CourseNotFound)?;
-    let progress = storage::read_progress(env, student, course_id)
-        .ok_or(Error::CourseNotCompleted)?;
+    let progress =
+        storage::read_progress(env, student, course_id).ok_or(Error::CourseNotCompleted)?;
     if !progress.completed {
         return Err(Error::CourseNotCompleted);
     }

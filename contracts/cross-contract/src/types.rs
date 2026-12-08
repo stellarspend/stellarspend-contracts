@@ -1,4 +1,3 @@
-
 use soroban_sdk::{contracttype, Address};
 
 /// Stored configuration for the StellarSpend contract.

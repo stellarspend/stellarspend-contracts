@@ -1,4 +1,3 @@
-
 #[cfg(test)]
 mod tests {
     use soroban_sdk::{
@@ -55,4 +54,3 @@ mod tests {
         assert_eq!(i128::MIN.checked_mul(2), None);
     }
 }
-

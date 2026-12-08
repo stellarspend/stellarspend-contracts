@@ -1,14 +1,9 @@
-
 #![cfg(test)]
 
 use super::*;
 use soroban_sdk::{testutils::Address as _, Address, Env};
 
-fn setup() -> (
-    Env,
-    Address,
-    CurrencyConversionContractClient<'static>,
-) {
+fn setup() -> (Env, Address, CurrencyConversionContractClient<'static>) {
     let env = Env::default();
     env.mock_all_auths();
 

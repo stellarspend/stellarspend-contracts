@@ -209,11 +209,7 @@ mod tests {
         // transaction is still uncategorized and its totals are zero.
         assert_eq!(client.get_category(&1), None);
         assert_eq!(
-            client.get_category_total(
-                &admin,
-                &groceries(&env),
-                &daily(&env)
-            ),
+            client.get_category_total(&admin, &groceries(&env), &daily(&env)),
             0
         );
     }

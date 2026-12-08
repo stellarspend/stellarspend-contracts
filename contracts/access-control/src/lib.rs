@@ -43,13 +43,7 @@ impl Contract {
 
         admin.require_auth();
 
-        storage::write_config(
-            &env,
-            &types::Config {
-                admin,
-                value: 0,
-            },
-        );
+        storage::write_config(&env, &types::Config { admin, value: 0 });
 
         Ok(())
     }
@@ -71,13 +65,7 @@ impl Contract {
             return Err(Error::InvalidAmount);
         }
 
-        storage::write_config(
-            &env,
-            &types::Config {
-                admin,
-                value,
-            },
-        );
+        storage::write_config(&env, &types::Config { admin, value });
 
         Ok(())
     }

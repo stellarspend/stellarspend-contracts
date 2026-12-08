@@ -61,7 +61,8 @@ impl Contract {
         if config.admin != admin {
             return Err(Error::Unauthorized);
         }
-        if lesson_count == 0 || reward_amount < 0 || storage::read_course(&env, course_id).is_some() {
+        if lesson_count == 0 || reward_amount < 0 || storage::read_course(&env, course_id).is_some()
+        {
             return Err(Error::InvalidCourse);
         }
         storage::write_course(
@@ -81,14 +82,13 @@ impl Contract {
     pub fn enroll(env: Env, student: Address, course_id: u64) -> Result<(), Error> {
         student.require_auth();
         storage::read_course(&env, course_id).ok_or(Error::CourseNotFound)?;
-        let mut record = storage::read_student(&env, &student).unwrap_or_else(|| {
-            types::StudentRecord {
+        let mut record =
+            storage::read_student(&env, &student).unwrap_or_else(|| types::StudentRecord {
                 enrolled_courses: soroban_sdk::Vec::new(&env),
                 completed_courses: soroban_sdk::Vec::new(&env),
                 xp: 0,
                 badges: 0,
-            }
-        });
+            });
         if record.enrolled_courses.iter().any(|id| id == course_id) {
             return Err(Error::AlreadyEnrolled);
         }
@@ -122,9 +122,13 @@ impl Contract {
         if lesson_index >= course.lesson_count {
             return Err(Error::InvalidLesson);
         }
-        let mut progress = storage::read_progress(&env, &student, course_id)
-            .ok_or(Error::NotEnrolled)?;
-        if progress.completed_lessons.iter().any(|index| index == lesson_index) {
+        let mut progress =
+            storage::read_progress(&env, &student, course_id).ok_or(Error::NotEnrolled)?;
+        if progress
+            .completed_lessons
+            .iter()
+            .any(|index| index == lesson_index)
+        {
             return Err(Error::LessonAlreadyCompleted);
         }
         progress.completed_lessons.push_back(lesson_index);
@@ -133,7 +137,10 @@ impl Contract {
         if completed_now {
             progress.completed = true;
             record.completed_courses.push_back(course_id);
-            record.xp = record.xp.checked_add(course.xp_reward).ok_or(Error::IdOverflow)?;
+            record.xp = record
+                .xp
+                .checked_add(course.xp_reward)
+                .ok_or(Error::IdOverflow)?;
             record.badges = record.badges.checked_add(1).ok_or(Error::IdOverflow)?;
             certificates::mint_certificate(&env, &student, course_id, &course.title)?;
         }

@@ -63,14 +63,12 @@ pub fn read_allowed_categories(env: &Env) -> SorobanVec<Symbol> {
 }
 
 pub fn write_allowed_categories(env: &Env, categories: &SorobanVec<Symbol>) {
-    env.storage().instance().set(&ALLOWED_CATEGORIES, categories);
+    env.storage()
+        .instance()
+        .set(&ALLOWED_CATEGORIES, categories);
 }
 
-pub fn has_category_spend(
-    env: &Env,
-    owner: &Address,
-    category: &Symbol,
-) -> bool {
+pub fn has_category_spend(env: &Env, owner: &Address, category: &Symbol) -> bool {
     for period in Period::all() {
         let idx = period.index(env);
         let total = read_category_total(env, owner, category, period, idx);

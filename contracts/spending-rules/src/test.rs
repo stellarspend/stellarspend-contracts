@@ -380,12 +380,18 @@ mod tests {
         assert_eq!(client.get_zk_verifier_address(), None);
 
         // The contractimpl client unwraps Result, so a success is just `()`.
-        assert_eq!(client.initialize(&admin, &limits_id, &categories_id, &zk_id), ());
+        assert_eq!(
+            client.initialize(&admin, &limits_id, &categories_id, &zk_id),
+            ()
+        );
 
         let config = storage::read_config(&env).expect("initialize must persist a config");
         assert_eq!(config.admin, admin);
         assert_eq!(client.get_spending_limits_address(), Some(limits_id));
-        assert_eq!(client.get_spending_categories_address(), Some(categories_id));
+        assert_eq!(
+            client.get_spending_categories_address(),
+            Some(categories_id)
+        );
         assert_eq!(client.get_zk_verifier_address(), Some(zk_id));
     }
 
@@ -457,7 +463,10 @@ mod tests {
         let config = storage::read_config(&env).expect("config must still be present");
         assert_eq!(config.admin, admin);
         assert_eq!(client.get_spending_limits_address(), Some(limits_id));
-        assert_eq!(client.get_spending_categories_address(), Some(categories_id));
+        assert_eq!(
+            client.get_spending_categories_address(),
+            Some(categories_id)
+        );
         assert_eq!(client.get_zk_verifier_address(), Some(zk_id));
     }
 }

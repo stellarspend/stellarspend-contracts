@@ -1,4 +1,3 @@
-
 use soroban_sdk::Address;
 
 use crate::{BudgetError, Error, MAX_BUDGET_LIMIT};
@@ -24,10 +23,7 @@ pub fn validate_amount(amount: i128) -> Result<(), Error> {
 ///
 /// Returns `Error::InvalidDateRange` if `end_date` is less than
 /// or equal to `start_date`.
-pub fn validate_date_range(
-    start_date: u64,
-    end_date: u64,
-) -> Result<(), Error> {
+pub fn validate_date_range(start_date: u64, end_date: u64) -> Result<(), Error> {
     if end_date <= start_date {
         return Err(Error::InvalidDateRange);
     }
@@ -62,10 +58,7 @@ pub fn validate_budget_amount(amount: u64) -> Result<(), BudgetError> {
 ///
 /// Returns `BudgetError::InvalidTimeRange` if `start_time` is
 /// greater than or equal to `end_time`.
-pub fn validate_time_range(
-    start_time: u64,
-    end_time: u64,
-) -> Result<(), BudgetError> {
+pub fn validate_time_range(start_time: u64, end_time: u64) -> Result<(), BudgetError> {
     if start_time >= end_time {
         return Err(BudgetError::InvalidTimeRange);
     }
@@ -101,10 +94,7 @@ pub fn validate_authorization(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use soroban_sdk::{
-        testutils::Address as _,
-        Env,
-    };
+    use soroban_sdk::{testutils::Address as _, Env};
 
     #[test]
     fn signed_amount_rejects_zero_and_negative_values() {
@@ -120,15 +110,9 @@ mod tests {
 
     #[test]
     fn date_range_rejects_equal_and_reversed_dates() {
-        assert_eq!(
-            validate_date_range(100, 100),
-            Err(Error::InvalidDateRange)
-        );
+        assert_eq!(validate_date_range(100, 100), Err(Error::InvalidDateRange));
 
-        assert_eq!(
-            validate_date_range(200, 100),
-            Err(Error::InvalidDateRange)
-        );
+        assert_eq!(validate_date_range(200, 100), Err(Error::InvalidDateRange));
     }
 
     #[test]
@@ -138,10 +122,7 @@ mod tests {
 
     #[test]
     fn budget_amount_rejects_zero() {
-        assert_eq!(
-            validate_budget_amount(0),
-            Err(BudgetError::InvalidAmount)
-        );
+        assert_eq!(validate_budget_amount(0), Err(BudgetError::InvalidAmount));
     }
 
     #[test]
@@ -158,10 +139,7 @@ mod tests {
     fn budget_amount_accepts_values_within_limit() {
         if MAX_BUDGET_LIMIT > 0 {
             assert_eq!(validate_budget_amount(1), Ok(()));
-            assert_eq!(
-                validate_budget_amount(MAX_BUDGET_LIMIT),
-                Ok(())
-            );
+            assert_eq!(validate_budget_amount(MAX_BUDGET_LIMIT), Ok(()));
         }
     }
 
